@@ -1,0 +1,41 @@
+@font-face {
+  font-family: 'CS PraJad';
+  src: url('/fonts/cs_prajad/CSPraJad v2.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'CS PraJad';
+  src: url('/fonts/cs_prajad/CSPraJad-bold v2.otf') format('opentype');
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'CS PraJad';
+  src: url('/fonts/cs_prajad/CSPraJad-bolditalic v2.otf') format('opentype');
+  font-weight: bold;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'CS PraJad';
+  src: url('/fonts/cs_prajad/CSPraJad-italic v2.otf') format('opentype');
+  font-weight: normal;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'DB Helvethaica X';
+  src: url('/fonts/db/DB Helvethaica X v3.2.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'psl';
+  src: url('/fonts/psl/psl162sp.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
