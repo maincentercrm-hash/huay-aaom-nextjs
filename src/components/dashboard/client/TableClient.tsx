@@ -36,7 +36,7 @@ import { ItemsContext } from './MainClient'
 import GetDateTimeOnly from '@/views/getDateTimeOnly'
 import TablePaginationComponent from './TablePaginationComponent'
 
-declare module '@tanstack/table-core' {
+declare module '@tanstack/react-table' {
   interface FilterFns {
     fuzzy: FilterFn<unknown>
   }
