@@ -47,6 +47,7 @@ const GetDateTimeOnly: React.FC<GetDateTimeOnlyProps> = ({
     return <span>{formattedDate}</span>;
   } catch (error) {
     console.error('Error formatting date:', error);
+
     return <span>-</span>;
   }
 };
