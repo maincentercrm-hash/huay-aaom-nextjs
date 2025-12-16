@@ -24,39 +24,39 @@ const TierSetting: React.FC = () => {
   const [tiers, setTiers] = useState<TierDetail[]>([
     {
       name: 'Tier 1',
-      period: 30,
+      period: 24,
       target: 300,
       reward: 100,
       max_level: 3,
-      follow_up_days: 15,
-      expire_reward_days: 14,
+      follow_up_hours: 12,
+      expire_reward_hours: 12,
       max_consecutive_fails: 0,
-      notify_before_expire: 86400, // 1 day in seconds
-      processing_delay: 60 // 60 minutes default
+      notify_before_expire: 2,
+      processing_delay: 60
     },
     {
       name: 'Tier 2',
-      period: 30,
+      period: 24,
       target: 300,
       reward: 200,
       max_level: 3,
-      follow_up_days: 15,
-      expire_reward_days: 14,
+      follow_up_hours: 12,
+      expire_reward_hours: 12,
       max_consecutive_fails: 0,
-      notify_before_expire: 86400, // 1 day in seconds
-      processing_delay: 60 // 60 minutes default
+      notify_before_expire: 2,
+      processing_delay: 60
     },
     {
       name: 'Tier 3',
-      period: 30,
-      target: 300,
-      reward: 300,
+      period: 24,
+      target: 500,
+      reward: 100,
       max_level: -1,
-      follow_up_days: 15,
-      expire_reward_days: 90,
+      follow_up_hours: 12,
+      expire_reward_hours: 12,
       max_consecutive_fails: 3,
-      notify_interval: 604800, // 1 day in seconds
-      processing_delay: 60 // 60 minutes default
+      notify_interval: 2,
+      processing_delay: 60
     },
   ]);
 
@@ -211,8 +211,8 @@ const TierSetting: React.FC = () => {
                   fullWidth
                   label="ติดตาม (ชั่วโมง)"
                   type="number"
-                  value={tier.follow_up_days}
-                  onChange={(e) => handleTierChange(index, 'follow_up_days', parseInt(e.target.value))}
+                  value={tier.follow_up_hours}
+                  onChange={(e) => handleTierChange(index, 'follow_up_hours', parseInt(e.target.value))}
                   margin="dense"
                   size="small"
                   helperText="ส่งข้อความติดตามหลังจากเริ่มมิชชัน"
@@ -223,8 +223,8 @@ const TierSetting: React.FC = () => {
                   fullWidth
                   label="หมดอายุรางวัล (ชั่วโมง)"
                   type="number"
-                  value={tier.expire_reward_days}
-                  onChange={(e) => handleTierChange(index, 'expire_reward_days', parseInt(e.target.value))}
+                  value={tier.expire_reward_hours}
+                  onChange={(e) => handleTierChange(index, 'expire_reward_hours', parseInt(e.target.value))}
                   margin="dense"
                   size="small"
                   helperText="ถ้าไม่กดรับรางวัลจะหมดอายุหลังจากสำเร็จมิชชัน"
@@ -315,8 +315,8 @@ const TierSetting: React.FC = () => {
               {tier.name} ต้องทำยอดเดิมพัน {tier.target.toLocaleString()} บาทภายใน {tier.period} ชั่วโมง (ระยะเวลา)
               {tier.max_level === -1 ? ' โดยไม่จำกัดจำนวน Level ' : ` มีทั้งหมด ${tier.max_level} Level `}
               หากสำเร็จครบจะได้รับเงินรางวัล {tier.reward.toLocaleString()} บาท
-              มีการติดตามผลใน {tier.follow_up_days} ชั่วโมง
-              หาก {tier.name} สำเร็จต้องรับรางวัลใน {tier.expire_reward_days} ชั่วโมง
+              มีการติดตามผลใน {tier.follow_up_hours} ชั่วโมง
+              หาก {tier.name} สำเร็จต้องรับรางวัลใน {tier.expire_reward_hours} ชั่วโมง
               {index < 2
                 ? ` และจะมีการแจ้งเตือนว่ามิชชันจะหมดอายุใน ${tier.notify_before_expire} ชั่วโมง`
                 : ` สามารถล้มเหลวติดต่อกันได้สูงสุด ${tier.max_consecutive_fails} ครั้ง และจะมีการแจ้งเตือนทุกๆ ${tier.notify_interval} ชั่วโมง`

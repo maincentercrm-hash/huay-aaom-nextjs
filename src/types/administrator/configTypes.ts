@@ -4,12 +4,12 @@ export type TierDetail = {
   target: number;
   reward: number;
   max_level: number;
-  follow_up_days: number;
-  expire_reward_days: number;
+  follow_up_hours: number;
+  expire_reward_hours: number;
   max_consecutive_fails: number;
   notify_before_expire?: number;
   notify_interval?: number;
-  processing_delay: number; // Add this new field
+  processing_delay: number;
 }
 
 export interface BaseFlexMessageContent {
